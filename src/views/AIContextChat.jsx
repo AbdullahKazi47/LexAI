@@ -173,30 +173,30 @@ export default function AIContextChat({
   };
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', height: '100%', position: 'relative' }}>
+    <div style={{ display: 'flex', flexDirection: 'column', height: '100%', minWidth: 0, position: 'relative', overflowX: 'hidden' }}>
       <div className="custom-scrollbar" style={{
-        flex: 1, overflowY: 'auto', display: 'flex', flexDirection: 'column', paddingBottom: '40px'
+        flex: 1, overflowY: 'auto', overflowX: 'hidden', display: 'flex', flexDirection: 'column', paddingBottom: '40px', minWidth: 0
       }}>
-        <div style={{ maxWidth: '800px', width: '100%', margin: '0 auto', display: 'flex', flexDirection: 'column', padding: '24px 0', minHeight: '100%' }}>
+        <div className="mobile-chat-container" style={{ maxWidth: '800px', width: '100%', minWidth: 0, margin: '0 auto', display: 'flex', flexDirection: 'column', padding: '24px 0', minHeight: '100%' }}>
           {messages.length === 0 && !input.trim() && (
             <div className="animate-fade-in" style={{
               flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center',
               flexDirection: 'column', color: 'var(--text-main)', opacity: 0.8,
               marginTop: '25vh'
             }}>
-              <Scale size={48} color="var(--accent)" style={{ marginBottom: '24px', opacity: 0.8 }} />
-              <h2 style={{ fontSize: '32px', fontWeight: '700', letterSpacing: '-0.02em', textAlign: 'center' }}>
+              <Scale className="mobile-hero-icon" size={48} color="var(--accent)" style={{ marginBottom: '24px', opacity: 0.8 }} />
+              <h2 className="mobile-hero-title" style={{ fontSize: '32px', fontWeight: '700', letterSpacing: '-0.02em', textAlign: 'center' }}>
                 The Justice Will Be Served
               </h2>
             </div>
           )}
           {messages.map((msg, i) => (
-            <div key={i} style={{
+            <div key={i} className="mobile-message-container" style={{
               display: 'flex',
               flexDirection: msg.role === 'user' ? 'row-reverse' : 'row',
-              gap: '20px',
-              padding: '12px 16px',
-              marginBottom: '16px',
+              gap: '16px',
+              padding: '16px 20px',
+              marginBottom: '20px',
               width: '100%'
             }}>
 
@@ -212,7 +212,7 @@ export default function AIContextChat({
                     LexAI Pro
                   </span>
                 )}
-                <div style={{
+                <div className={msg.role === 'user' ? 'mobile-message-bubble' : ''} style={{
                   background: msg.role === 'user' ? 'var(--bg-panel)' : 'transparent',
                   padding: msg.role === 'user' ? '16px 20px' : '0',
                   borderRadius: msg.role === 'user' ? '24px' : '0',
@@ -242,8 +242,8 @@ export default function AIContextChat({
         </div>
       </div>
 
-      <div style={{
-        maxWidth: '800px', width: '100%', margin: '0 auto', padding: '0 16px 24px 16px',
+      <div className="mobile-input-container" style={{
+        maxWidth: '800px', width: '100%', margin: '0 auto', padding: '0 16px 0 16px',
         position: 'relative'
       }}>
         <div style={{
@@ -258,6 +258,7 @@ export default function AIContextChat({
           <div style={{ position: 'relative' }}>
             <button
               onClick={() => setShowFeaturesMenu(!showFeaturesMenu)}
+              className="mobile-button"
               style={{
                 background: 'transparent',
                 border: 'none',
@@ -273,7 +274,7 @@ export default function AIContextChat({
             </button>
 
             {showFeaturesMenu && typeof setActiveView === 'function' && (
-              <div className="glass-panel animate-fade-in" style={{
+              <div className="glass-panel animate-fade-in mobile-features-menu" style={{
                 position: 'absolute', bottom: '100%', left: '0', marginBottom: '12px',
                 width: '220px', padding: '8px', zIndex: 100, border: '1px solid var(--border-subtle)',
                 display: 'flex', flexDirection: 'column', gap: '4px', borderRadius: '12px'
@@ -302,7 +303,7 @@ export default function AIContextChat({
 
           <button
             onClick={toggleVoiceInput}
-            className={isListening ? 'microphone-active' : ''}
+            className={`mobile-button ${isListening ? 'microphone-active' : ''}`}
             style={{
               background: isListening ? 'var(--danger)' : 'transparent',
               border: 'none',
@@ -318,6 +319,7 @@ export default function AIContextChat({
 
           <textarea
             ref={textareaRef}
+            className="mobile-textarea"
             value={input}
             onChange={e => setInput(e.target.value)}
             onKeyDown={e => {
@@ -340,6 +342,7 @@ export default function AIContextChat({
 
           <button
             onClick={handleSend}
+            className="mobile-send-button"
             style={{
               background: input.trim() && !isGenerating ? 'var(--text-main)' : 'var(--bg-panel)',
               border: 'none', color: input.trim() && !isGenerating ? 'var(--bg-dark)' : 'var(--text-muted)',
@@ -351,7 +354,7 @@ export default function AIContextChat({
             <Send size={18} />
           </button>
         </div>
-        <div style={{ textAlign: 'center', fontSize: '13px', color: 'var(--text-muted)', marginTop: '12px' }}>
+        <div style={{ textAlign: 'center', fontSize: '13px', color: 'var(--text-muted)', marginTop: '8px' }}>
           LexAI Pro acts as your specialized virtual attorney. Always verify complex strategies with a local Human Bar Member in <strong>{country}</strong>.
         </div>
       </div>
@@ -361,6 +364,70 @@ export default function AIContextChat({
           @keyframes blink {
             0%, 100% { opacity: 1; }
             50% { opacity: 0; }
+          }
+
+          /* Mobile responsiveness */
+          @media (max-width: 768px) {
+            .mobile-chat-container {
+              padding: 20px 16px 0 !important;
+            }
+            .mobile-input-container {
+              padding: 0 16px 0 16px !important;
+            }
+            .mobile-message-bubble {
+              max-width: 90% !important;
+              padding: 16px 20px !important;
+              margin-bottom: 12px !important;
+            }
+            .mobile-features-menu {
+              width: 200px !important;
+              left: -160px !important;
+            }
+            .mobile-button {
+              width: 48px !important;
+              height: 48px !important;
+              margin: 0 4px !important;
+            }
+            .mobile-textarea {
+              padding: 14px 16px !important;
+              font-size: 16px !important; /* Prevents zoom on iOS */
+              margin: 0 8px !important;
+              min-height: 48px !important;
+            }
+            .mobile-send-button {
+              width: 48px !important;
+              height: 48px !important;
+              margin-left: 8px !important;
+            }
+            .mobile-textarea {
+              min-width: 0 !important;
+              width: 100% !important;
+              box-sizing: border-box !important;
+            }
+            .mobile-input-container > div {
+              min-width: 0 !important;
+              flex-wrap: wrap !important;
+              gap: 8px !important;
+              padding: 12px 12px 12px 16px !important;
+            }
+            .mobile-chat-container {
+              max-width: 100% !important;
+              padding: 16px 0 0 !important;
+            }
+            .mobile-hero-title {
+              font-size: 28px !important;
+              margin-bottom: 16px !important;
+            }
+            .mobile-hero-icon {
+              width: 40px !important;
+              height: 40px !important;
+              margin-bottom: 20px !important;
+            }
+            .mobile-message-container {
+              padding: 20px 16px !important;
+              margin-bottom: 24px !important;
+              gap: 12px !important;
+            }
           }
         `}
       </style>

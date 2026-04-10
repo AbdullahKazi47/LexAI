@@ -1,7 +1,7 @@
 import { useState } from 'react';
-import { Globe, Briefcase, Clock, ChevronDown, Settings, X, Check, Key } from 'lucide-react';
+import { Globe, Briefcase, Clock, ChevronDown, Settings, X, Check, Key, Menu } from 'lucide-react';
 
-export default function TopBar({ country, setCountry, countries, onOpenLawyer, onToggleHistory, apiKey, setApiKey }) {
+export default function TopBar({ country, setCountry, countries, onOpenLawyer, onToggleHistory, apiKey, setApiKey, onToggleSidebar }) {
   const [showSettings, setShowSettings] = useState(false);
   const [tempKey, setTempKey] = useState(apiKey || '');
   const [saveStatus, setSaveStatus] = useState('');
@@ -18,21 +18,72 @@ export default function TopBar({ country, setCountry, countries, onOpenLawyer, o
 
   return (
     <>
-      <header style={{
+      <style>
+        {`
+          @media (max-width: 768px) {
+            .mobile-hamburger {
+              display: flex !important;
+              align-items: center;
+              justify-content: center;
+            }
+            .topbar-mobile {
+              height: 80px !important;
+              padding: 12px 16px !important;
+            }
+            .topbar-mobile > div {
+              min-width: 0;
+            }
+            .topbar-mobile select {
+              width: 140px !important;
+              padding: 12px 36px 12px 36px !important;
+            }
+            .topbar-button-mobile {
+              padding: 12px 16px !important;
+              font-size: 14px !important;
+            }
+            .topbar-icon-mobile {
+              width: 44px !important;
+              height: 44px !important;
+            }
+          }
+        `}
+      </style>
+      <header className="topbar-mobile" style={{
         height: '72px',
         borderBottom: '1px solid var(--border-subtle)',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'space-between',
-        padding: '0 32px',
+        flexWrap: 'wrap',
+        gap: '12px',
+        padding: '0 16px',
         background: 'var(--bg-dark)'
       }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
+          <button 
+            onClick={onToggleSidebar}
+            className="mobile-hamburger"
+            style={{
+              display: 'none', // Hidden by default, shown on mobile via CSS
+              background: 'var(--bg-panel)',
+              border: '1px solid var(--border-subtle)',
+              color: 'var(--text-main)',
+              height: '40px',
+              width: '40px',
+              borderRadius: '8px',
+              cursor: 'pointer'
+            }}
+            title="Menu"
+          >
+            <Menu size={18} />
+          </button>
+
           <div style={{ position: 'relative', display: 'flex', alignItems: 'center' }}>
             <Globe size={18} style={{ position: 'absolute', left: '12px', color: 'var(--text-muted)' }} />
             <select 
               value={country} 
               onChange={(e) => setCountry(e.target.value)}
+              className="topbar-select-mobile"
               style={{
                 appearance: 'none',
                 background: 'var(--bg-panel)',
@@ -57,6 +108,7 @@ export default function TopBar({ country, setCountry, countries, onOpenLawyer, o
         <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
           <button 
             onClick={onOpenLawyer}
+            className="topbar-button-mobile"
             style={{
               display: 'flex',
               alignItems: 'center',
@@ -80,6 +132,7 @@ export default function TopBar({ country, setCountry, countries, onOpenLawyer, o
 
           <button 
             onClick={onToggleHistory}
+            className="topbar-icon-mobile"
             style={{
               display: 'flex',
               alignItems: 'center',
